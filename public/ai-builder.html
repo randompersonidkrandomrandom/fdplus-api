@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4D+ AI Builder</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header><a class="brand" href="/">4D+</a><nav><a href="/dashboard.html" data-i18n="nav_collection">My Collection</a><a href="/studio-web.html" data-i18n="nav_studio">Studio Web</a><a href="/marketplace.html" data-i18n="nav_market">Marketplace</a></nav><label style="margin:0;min-width:0"><select id="language"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select></label></header>
+<main>
+<h1 data-i18n="ai_builder_title">AI Builder</h1>
+<section class="panel">
+  <div class="toolbar">
+    <label><span data-i18n="xuid_label">Minecraft XUID</span><input id="xuid" placeholder="Enter XUID"></label>
+    <label><span data-i18n="ai_type_label">Type</span><select id="type"><option value="character" data-i18n="ai_type_character">Character</option><option value="emote" data-i18n="ai_type_emote">Emote</option><option value="animation" data-i18n="ai_type_animation">Animation</option></select></label>
+    <label id="charWrap" hidden><span data-i18n="ai_character_label">Character (for Animation)</span><select id="character"></select></label>
+  </div>
+  <label><span id="promptLabel" data-i18n="ai_prompt_placeholder">Describe your character</span><textarea id="prompt" rows="4"></textarea></label>
+  <div class="actions"><button id="generate" data-i18n="ai_generate">Generate</button></div>
+  <p id="status" class="muted" role="status"></p>
+</section>
+<section class="panel" id="result" hidden>
+  <h2 id="resultTitle"></h2>
+  <canvas id="canvas" width="360" height="360" style="background:#0e121a;border:1px solid #39445a;border-radius:10px;max-width:100%" hidden></canvas>
+  <pre id="summary" class="small" style="white-space:pre-wrap"></pre>
+  <p><span class="pill" id="stats"></span></p>
+  <p id="warnings" class="small"></p>
+  <div id="defaultBox" class="toolbar" hidden>
+    <label style="flex-direction:row;align-items:center"><input type="checkbox" id="setDefault"><span data-i18n="ai_set_default">Set as default</span></label>
+    <label><span data-i18n="ai_default_state">Default for</span><select id="defaultState"></select></label>
+  </div>
+  <div class="actions">
+    <button id="save" data-i18n="ai_save">Save</button>
+    <button id="regenerate" class="secondary" data-i18n="ai_regenerate">Regenerate</button>
+    <button id="edit" class="secondary" data-i18n="ai_edit_studio">Edit in Studio</button>
+  </div>
+  <p class="small" data-i18n="ai_regenerate_hint">Regenerate asks the AI for a different result.</p>
+</section>
+<section class="panel" id="errorBox" hidden>
+  <p id="errorText" class="danger"></p>
+  <div class="actions"><button id="retry" data-i18n="ai_try_again">Try Again</button><a class="button secondary" href="/studio-web.html" data-i18n="ai_build_manually">Build Manually</a></div>
+</section>
+<p><span class="pill" data-i18n="optimizer_on">Optimizer: ALWAYS ON</span></p>
+</main>
+<script src="/js/api.js"></script><script src="/lang/en.js"></script><script src="/lang/id.js"></script><script src="/js/lang.js"></script><script src="/js/ai-builder.js"></script></body></html>
